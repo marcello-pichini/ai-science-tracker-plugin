@@ -19,5 +19,7 @@
     "datasets",
     "vulnerabilities",
     "mcp"
-  ]
+  ],
+  "supportUrl": "https://aisciencetracker.org/contact.html",
+  "documentationUrl": "https://aisciencetracker.org/guide.html"
 }
