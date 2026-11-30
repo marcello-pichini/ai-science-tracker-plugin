@@ -10,5 +10,14 @@
     "url": "https://github.com/marcello-pichini"
   },
   "icon": ".claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://aisciencetracker.org/contact.html#contact-privacy"
+  "privacyPolicyUrl": "https://aisciencetracker.org/contact.html#contact-privacy",
+  "displayName": "AI Science Tracker",
+  "keywords": [
+    "ai-for-science",
+    "scientific-discovery",
+    "research",
+    "datasets",
+    "vulnerabilities",
+    "mcp"
+  ]
 }
