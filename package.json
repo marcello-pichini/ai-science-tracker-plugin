@@ -1,0 +1,10 @@
+{
+  "name": "ai-science-tracker-plugin",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Read-only MCP server and skills for an open catalog of AI-enabled scientific discoveries, open research questions and a global vulnerability dataset, each linked to original sources. No API key.",
+  "homepage": "https://aisciencetracker.org/",
+  "repository": "https://github.com/marcello-pichini/ai-science-tracker-plugin",
+  "license": "MIT",
+  "author": "Marcello Pichini"
+}
