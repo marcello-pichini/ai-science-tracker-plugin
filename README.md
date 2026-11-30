@@ -6,8 +6,8 @@ This small repository holds only the installable plugins. The catalog, data and 
 
 ## What is included
 
-- `ai-science-tracker`: skill for recent AI-enabled discoveries, model releases and vulnerabilities, plus the remote MCP server.
-- `ai-vulnerability-tracker`: skill for known exploited and recent critical vulnerabilities, plus the remote MCP server.
+- `ai-science-tracker`: skill and remote MCP server for recent AI-enabled discoveries, open research questions and vulnerabilities.
+- `ai-vulnerability-tracker`: skill and remote MCP server for known exploited and recent critical vulnerabilities.
 - `gemini-extension.json`: Gemini CLI extension for the same MCP server.
 
 All of them are read-only and need no API key. The MCP server is `https://mcp.aisciencetracker.org/mcp` (Streamable HTTP).

@@ -1,8 +1,14 @@
 {
   "name": "ai-science-tracker",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "What's new and literal search over the AI Science Tracker catalog: discoveries, model releases and known exploited or recent critical vulnerabilities.",
   "homepage": "https://aisciencetracker.org/",
   "repository": "https://github.com/marcello-pichini/ai-science-tracker-plugin",
-  "license": "MIT"
+  "license": "MIT",
+  "author": {
+    "name": "Marcello Pichini",
+    "url": "https://github.com/marcello-pichini"
+  },
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://aisciencetracker.org/contact.html#contact-privacy"
 }
