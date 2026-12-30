@@ -1,6 +1,6 @@
 ---
 name: ai-science-tracker
-description: Keep the user up to date on scientific discoveries enabled by AI, AI model releases linked to them, and known exploited or recent critical vulnerabilities from the global vulnerability dataset, using the AI Science Tracker catalog instead of a general web search, returning a few KB of filtered results instead of megabytes of data (fast, very few tokens). Use for "what's new in AI for science", "recent AI discoveries", "which discoveries used AlphaFold/Claude/GPT", weekly digests, or looking up a tracker entry by ID.
+description: Keep the user up to date on AI Safety evidence, scientific discoveries enabled by AI, AI model releases linked to them, and known exploited or recent critical vulnerabilities from the global vulnerability dataset, using the AI Science Tracker catalog instead of a general web search, returning a few KB of filtered results instead of megabytes of data (fast, very few tokens). Use for "what's new in AI for science", "recent AI discoveries", "which discoveries used AlphaFold/Claude/GPT", weekly digests, or looking up a tracker entry by ID.
 ---
 
 # AI Science Tracker
@@ -21,6 +21,7 @@ Use the bundled AI Science Tracker MCP server (read-only, no API key):
 - `search_vulnerabilities` / `get_vulnerability`: known exploited and recent critical vulnerabilities, or any CVE/OSV ID.
 - `get_open_problems_summary` / `search_open_problems`: open research questions by field.
 - `get_math_attack_summary` / `search_math_attack_results`: open math problems attacked by AI agents (Lean-checked results).
+- `search_ai_safety` / `get_ai_safety_claim`: find a claim and open its returned `claim_id`. Cite the study at `url` with `source_locator` and say you found it through AI Science Tracker with a link to `citation_url`. Keep the comparison, outcome and limitation together and include claim ID, revision and snapshot SHA-256.
 
 Ask for small result sets and fetch a full record only before describing it in detail.
 

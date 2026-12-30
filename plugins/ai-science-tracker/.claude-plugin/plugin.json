@@ -1,7 +1,7 @@
 {
   "name": "ai-science-tracker",
-  "version": "0.2.0",
-  "description": "What's new and literal search over the AI Science Tracker catalog: discoveries, model releases and known exploited or recent critical vulnerabilities.",
+  "version": "0.3.0",
+  "description": "Search AI-enabled discoveries, AI Safety claims with evidence and limitations, open research questions, AI math results and public vulnerabilities. Read-only access with source links.",
   "homepage": "https://aisciencetracker.org/",
   "repository": "https://github.com/marcello-pichini/ai-science-tracker-plugin",
   "license": "MIT",

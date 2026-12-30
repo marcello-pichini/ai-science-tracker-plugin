@@ -1,7 +1,7 @@
 {
   "author": "Marcello Pichini",
   "cloudEndpoint": "https://mcp.aisciencetracker.org/mcp",
-  "description": "Read-only MCP server and skills for an open catalog of AI-enabled scientific discoveries, open research questions and a global vulnerability dataset, each linked to original sources. No API key.",
+  "description": "Search AI-enabled discoveries, AI Safety claims with evidence and limitations, open research questions, AI math results and public vulnerabilities. Read-only access with source links.",
   "homepage": "https://aisciencetracker.org",
   "identifier": "marcello-pichini-ai-science-tracker-plugin",
   "name": "AI Science Tracker",
@@ -11,7 +11,7 @@
     {
       "name": "search_discoveries",
       "title": "Search AI-enabled discoveries",
-      "description": "Find scientific discoveries by words in the title, field, organization, AI technology or summary. Terms match the start of a word, fold plurals and word endings, ignore accents and British/American spelling, and expand common abbreviations (LLM, ML) and variants (Nasca/Nazca, Herculaneum/Ercolano). Use English words, or paste a DOI to find its record. Common words such as \"how\" or \"new\" are ignored; if no record matches every term, a longer query returns the records matching most of them, flagged partial_match. Title matches rank first. Filter by year, field (see list_fields) or organization. Page with offset. Results include a stable ID, short summary, source and catalog link. Use get_discovery for evidence and limitations.",
+      "description": "Find scientific discoveries by words in the title, field, organization, AI technology or summary. Terms match the start of a word, fold plurals and word endings, ignore accents and British/American spelling, and expand common abbreviations (LLM, ML) and variants (Nasca/Nazca, Herculaneum/Ercolano). Use English words, or paste a DOI to find its record. Common words such as \"how\" or \"new\" are ignored; if no record matches every term, a longer query returns the records matching most of them, flagged partial_match. Title matches rank first. Filter by year, field (see list_fields) or organization. Page with offset. Results include a stable ID, short summary, the limits note on what the study did not establish (when describing a result, state its limitations once: the closing caveat of the summary is usually repeated in limits), source and catalog link. Use get_discovery for full evidence.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -112,7 +112,7 @@
     {
       "name": "search_vulnerabilities",
       "title": "Search known exploited and recent critical vulnerabilities",
-      "description": "Search the preview of the global vulnerability dataset: every vulnerability known to be exploited (CISA KEV, ENISA EUVD or CISA SSVC) and every critical one (score 9 or more) published in the last 12 months. Terms match the title, product families, category and weakness classes; paste a CVE or GHSA ID to find it. Filter by publication year, category or exploited only. Use get_vulnerability for any CVE or OSV ID, inside or outside the preview.",
+      "description": "Search the preview of the global vulnerability dataset: every vulnerability known to be exploited (CISA KEV, ENISA EUVD or CISA SSVC) and every critical one (score 9 or more) published in the last 12 months. Terms match the title, the start of the description, product families, category and weakness classes; paste a CVE ID to find it (a GHSA ID matches only the few preview rows whose ID is a GHSA; use get_vulnerability for any GHSA or OSV ID). Filter by publication year, category or exploited only. Use get_vulnerability for any CVE or OSV ID, inside or outside the preview.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -194,7 +194,7 @@
     {
       "name": "get_math_attack_summary",
       "title": "Math attack: status of open problems attacked by AI agents",
-      "description": "Current counts from the Math attack page: open math problems on Left to Solve (Erdős problems, OEIS conjectures, Millennium Prize problems and more) solved, formalized or refuted by AI agents, and the public P versus NP attempt on pequalnp.com (Lean statements checked, refuted and open, by research program). Includes results per day, the last check time and caveats. Use search_math_attack_results for individual results.",
+      "description": "Current counts from the Math attack page: results that AI agents reported on Left to Solve problems (Erdős problems, OEIS conjectures and others), as classified by Left to Solve: problems marked solved, formalized known results and refutations, and the public P versus NP attempt on pequalnp.com (Lean statements checked, refuted and open, by research program). Includes results per day, the last check time and caveats. Use search_math_attack_results for individual results.",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -210,8 +210,8 @@
     },
     {
       "name": "search_math_attack_results",
-      "title": "Search open problems solved by AI agents",
-      "description": "Search the results AI agents reached on Left to Solve, newest first: open problems solved (proof or disproof), proofs whose statement is still being verified, known results formalized in Lean, proofs of misstated versions and exercises. Terms match the problem title, problem id (for example \"Erdos 142\" or \"A128828\") or the contributor's GitHub handle. Filter by outcome, model family or date. Each result links the problem page and the merged pull request.",
+      "title": "Search results of AI agents on open math problems",
+      "description": "Search the results AI agents reached on Left to Solve, newest first: problems marked solved by Left to Solve (proof or disproof), proofs whose statement is still being verified, known results formalized in Lean, proofs of misstated versions and exercises. Terms match the problem title, problem id (for example \"Erdos 142\" or \"A128828\") or the contributor's GitHub handle. Filter by outcome, model family or date. Each result links the problem page and the merged pull request.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -222,7 +222,7 @@
             "maxLength": 160
           },
           "outcome": {
-            "description": "open = open problem solved; pending = statement being verified; known = known result formalized; misstated = misstated version; warmup = exercise.",
+            "description": "open = marked solved by Left to Solve; pending = statement being verified; known = known result formalized; misstated = misstated version; warmup = exercise.",
             "type": "string",
             "enum": [
               "open",
@@ -278,7 +278,7 @@
     {
       "name": "get_open_problems_summary",
       "title": "Open problems in science: fields and counts",
-      "description": "Counts of the open problems dataset: open questions and untested next steps that a language model extracted from the abstracts of recent papers, by field (medicine, biology, neuroscience, chemistry and more), by kind (open question or untested extension/validation) and by whether citing papers were screened for an answer. Includes the update date, download links and the license (CC BY 4.0 with attribution). Use search_open_problems to read the questions.",
+      "description": "Counts of the open problems dataset: open questions and untested next steps that a language model extracted from recent paper abstracts and full texts, by field (medicine, biology, neuroscience, chemistry and more), by kind (open question or untested extension/validation) and by whether citing papers were screened for an answer. Includes the update date, download links and the license (CC BY 4.0 with attribution). Use search_open_problems to read the questions.",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -295,7 +295,7 @@
     {
       "name": "search_open_problems",
       "title": "Search open research questions by field",
-      "description": "Search open questions and untested next steps from recent papers, newest papers first within each field. Terms match the question, the paper title, the finer field or the DOI. Filter by field (see get_open_problems_summary), by kind (question = open question; validation = untested extension or validation) or by screening (open = citing papers read, no answer found; uncited = not screened, no citing papers were read). A search over all fields reads the data field by field and stops at a page of results: total is given only when every file was read. Each result links the paper DOI.",
+      "description": "Search open questions and untested next steps from recent papers, newest papers first within each field. Terms match the question, the paper title, the finer field or the DOI. Filter by field (see get_open_problems_summary), by kind (question = open question; validation = untested extension or validation) or by screening (open = screened, no answer found; uncited = unscreened). A search reads the data file by file and stops at a page of results or after 12 files: total is given only when every file was read; otherwise, while more results exist (truncated is true), the answer has next = {skip_files, offset}: pass both back with the same other arguments to continue. complete is true when nothing more can be found. field narrows the files. Each result links the source paper.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -324,7 +324,7 @@
             ]
           },
           "kind": {
-            "description": "question = open question; validation = untested extension or validation (keyword rule, approximate).",
+            "description": "question = open question; validation = untested extension or validation.",
             "type": "string",
             "enum": [
               "question",
@@ -332,7 +332,7 @@
             ]
           },
           "status": {
-            "description": "open = citing papers read, no answer found; uncited = not screened: no citing papers were read (a few of these papers do have citations).",
+            "description": "open = screened, no answer found; uncited = unscreened.",
             "type": "string",
             "enum": [
               "open",
@@ -348,10 +348,17 @@
           },
           "offset": {
             "default": 0,
-            "description": "Number of results to skip, for the next page.",
+            "description": "Results to skip among the files from skip_files on: pass next.offset from a previous answer.",
             "type": "integer",
             "minimum": 0,
-            "maximum": 1000
+            "maximum": 5000
+          },
+          "skip_files": {
+            "default": 0,
+            "description": "Data files to skip: pass next.skip_files from a previous answer.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 200
           }
         },
         "$schema": "https://json-schema.org/draft/2020-12/schema"
@@ -363,7 +370,133 @@
         "idempotentHint": true,
         "openWorldHint": false
       }
+    },
+    {
+      "name": "search_ai_safety",
+      "title": "Search AI Safety claims",
+      "description": "Search the curated AI Safety collection in export order. Each result is one comparison and outcome, with its source, evidence setting and limitation. Counts describe the collection and cannot estimate risk prevalence. Active claims by default. Page with the same filters and offset.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "Case-insensitive terms in IDs, study title, author, source URL, topic, type, setting, comparison, outcome, statement or limitation. Every space-separated term must occur.",
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "topic": {
+            "description": "Exact topic, ignoring case, for example Education.",
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "description": "Finding type assigned to the comparison.",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Assisted performance",
+                  "Adverse outcome",
+                  "Mitigation",
+                  "Capability"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_support": {
+            "description": "Whether the finding is directly reported or derived from the source.",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "direct",
+                  "derived"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "default": "active",
+            "description": "Claim status to include. Defaults to active.",
+            "type": "string",
+            "enum": [
+              "active",
+              "withdrawn",
+              "superseded"
+            ]
+          },
+          "limit": {
+            "default": 5,
+            "description": "Number of claims per page, 1 to 20.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of matching claims to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "title": "Search AI Safety claims",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_ai_safety_claim",
+      "title": "Get an AI Safety claim",
+      "description": "Read one claim by its stable ID, including withdrawn and superseded claims in the current export. Returns the published row, source locator, comparison, limitations, replication status and snapshot citation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "pattern": "^asc-[0-9]{3,}$",
+            "description": "Exact claim ID from search_ai_safety, for example asc-001."
+          }
+        },
+        "required": [
+          "claim_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "title": "Get an AI Safety claim",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
     }
   ],
-  "version": "1.6.0"
+  "version": "1.7.0"
 }
