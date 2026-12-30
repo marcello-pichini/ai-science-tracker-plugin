@@ -1,4 +1,5 @@
 {
+  "description": "Read-only plugins for AI-enabled discoveries, AI Safety research and public software vulnerabilities.",
   "name": "ai-science-tracker",
   "owner": {
     "name": "AI Science Tracker"
@@ -7,7 +8,7 @@
     {
       "name": "ai-science-tracker",
       "source": "./plugins/ai-science-tracker",
-      "description": "What's new and literal search over the AI Science Tracker catalog: discoveries, model releases and known exploited or recent critical vulnerabilities."
+      "description": "Search AI-enabled discoveries, AI Safety claims with evidence and limitations, open research questions, AI math results and public vulnerabilities. Read-only access with source links."
     },
     {
       "name": "ai-vulnerability-tracker",
